@@ -14,11 +14,11 @@ void Camara::update(float dt, const Entrada &entrada)
     }
     if (entrada.getVertical() == -1)
     {
+        anguloV -= dt * velocidadMovimiento;
         if (anguloV <= -1.57f)
         {
             anguloV = -1.57f;
         }
-        anguloV -= dt * velocidadMovimiento;
     }
     if (entrada.getHorizontal() == 1)
     {

@@ -24,11 +24,13 @@ add_library(render_avisos INTERFACE)
 
 if(MSVC)
     target_compile_options(render_avisos INTERFACE /utf-8 /W4)
+
     if(FUNCTION_RENDERER_WERROR)
         target_compile_options(render_avisos INTERFACE /WX)
     endif()
 else()
     target_compile_options(render_avisos INTERFACE -Wall -Wextra)
+
     if(FUNCTION_RENDERER_WERROR)
         target_compile_options(render_avisos INTERFACE -Werror)
     endif()
@@ -57,7 +59,7 @@ else()
     FetchContent_Declare(
         FunctionParser
         GIT_REPOSITORY https://github.com/MrAxelius/FunctionParser.git
-        GIT_TAG v1.0.1
+        GIT_TAG v1.1.0
     )
 endif()
 
@@ -115,6 +117,34 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
 add_executable(benchmark_matriz
     tests/benchmark_matriz.cpp
     ${MODELO_SOURCES}
+    tests/test_vector3.cpp
 )
 target_include_directories(benchmark_matriz PRIVATE src)
 target_link_libraries(benchmark_matriz PRIVATE render_avisos)
+option(FUNCTION_RENDERER_TESTS "Compilar los tests" ON)
+
+if(FUNCTION_RENDERER_TESTS)
+    FetchContent_Declare(
+        Catch2
+        GIT_REPOSITORY https://github.com/catchorg/Catch2.git
+        GIT_TAG v3.7.1
+        SYSTEM
+    )
+    FetchContent_MakeAvailable(Catch2)
+
+    enable_testing()
+    list(APPEND CMAKE_MODULE_PATH ${catch2_SOURCE_DIR}/extras)
+    include(Catch)
+
+    add_executable(tests
+        tests/test_vector3.cpp
+        tests/test_matriz.cpp
+        tests/test_camara.cpp
+        ${MODELO_SOURCES}
+        src/modelo/Camara.cpp
+    )
+    target_include_directories(tests PRIVATE src)
+    target_link_libraries(tests PRIVATE Catch2::Catch2WithMain render_avisos)
+
+    catch_discover_tests(tests)
+endif()

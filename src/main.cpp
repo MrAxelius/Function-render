@@ -105,8 +105,8 @@ int main()
     camara.updateEye(); // Calcula eye = (0, 0, 5)
 
 
-    FunctionParser::Expression expresion(" x * x");
-    FunctionParser::Range rangoFuncion{-2, 2, 99};
+    FunctionParser::Expression expresion(" 1/ x");
+    FunctionParser::Range rangoFuncion{-2, 2, 64};
     auto resultado = expresion.evaluateFunction(rangoFuncion);
     vista.construirFuncion(resultado);
 
