@@ -117,7 +117,6 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
 add_executable(benchmark_matriz
     tests/benchmark_matriz.cpp
     ${MODELO_SOURCES}
-    tests/test_vector3.cpp
 )
 target_include_directories(benchmark_matriz PRIVATE src)
 target_link_libraries(benchmark_matriz PRIVATE render_avisos)
