@@ -137,6 +137,7 @@ if(FUNCTION_RENDERER_TESTS)
 
     add_executable(tests
         tests/test_vector3.cpp
+        tests/test_vector4.cpp
         tests/test_matriz.cpp
         tests/test_camara.cpp
         ${MODELO_SOURCES}
