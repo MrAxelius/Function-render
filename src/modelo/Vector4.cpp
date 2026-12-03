@@ -12,6 +12,7 @@ Vector4::Vector4(const Vector3 &vector)
     this->x = vector.get_x();
     this->y = vector.get_y();
     this->z = vector.get_z();
+    this->w = 1;
 }
 
 Vector4::Vector4(const std::array<float, 4> &array)
